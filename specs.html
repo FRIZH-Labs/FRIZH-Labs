@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesifikasi Lengkap FRIZH Labs DLMS24 &amp; DLMS24 Basic — DLMS Mini Bluetooth &amp; Auto-FIR Indonesia</title>
+    <meta name="description" content="Spesifikasi lengkap dan perbandingan teknis FRIZH Labs DLMS24 STD (Balanced, Auto-FIR 256/512-Tap, Bluetooth App &amp; Web UI) dan FRIZH DLMS24 Basic Unbalanced (DLMS Mini).">
+    <meta name="keywords" content="FRIZH Labs, DLMS24, DLMS24 Basic, Spesifikasi DLMS24, DLMS Mini Terbaik, DLMS Bluetooth, DLMS FIR Indonesia, Auto FIR DLMS, Digital Loudspeaker Management System">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "headline": "Spesifikasi Lengkap & Perbandingan FRIZH Labs DLMS24 STD dan DLMS24 Basic",
+          "author": {
+            "@type": "Brand",
+            "name": "FRIZH Labs"
+          },
+          "publisher": {
+            "@type": "Brand",
+            "name": "FRIZH Labs"
+          },
+          "mainEntityOfPage": "https://frizh-labs.github.io/FRIZH-Labs/specs.html",
+          "description": "Dokumentasi spesifikasi lengkap dan perbandingan fitur FRIZH Labs DLMS24 STD (Balanced, IIR & Auto-FIR) serta FRIZH DLMS24 Basic Unbalanced (DLMS Mini)."
+        },
+        {
+          "@type": "Product",
+          "name": "FRIZH Labs DLMS24 STD (Balanced)",
+          "image": "https://frizh-labs.github.io/FRIZH-Labs/product_standard.png",
+          "brand": { "@type": "Brand", "name": "FRIZH Labs" },
+          "category": "Digital Loudspeaker Management System",
+          "description": "Pelopor DLMS Mini pertama dengan kontrol langsung Bluetooth (BLE) melalui Android App & Web UI (Windows/iOS), 2 Input 4 Output Balanced, 32-bit 48kHz, serta DLMS Mini pertama di Indonesia dengan fitur Auto-FIR, Auto-EQ, Auto Linear Phase, dan 4-Way Auto Tune (FIR).",
+          "url": "https://frizh-labs.github.io/FRIZH-Labs/specs.html#dlms24-std"
+        },
+        {
+          "@type": "Product",
+          "name": "FRIZH DLMS24 BASIC UNBALANCED (DLMS Mini)",
+          "image": "https://frizh-labs.github.io/FRIZH-Labs/product_basic.png",
+          "brand": { "@type": "Brand", "name": "FRIZH Labs" },
+          "category": "Digital Loudspeaker Management System",
+          "description": "DLMS Mini 2 Input 4 Output Unbalanced dengan layar ST7789 1.9 inch, kontrol Aplikasi Android & Web UI, 32-bit 48kHz, 7 Band PEQ, Preset Genre EQ, Crossover, Phase Rotation per 5 derajat, dan Preset 2/3/4 Way.",
+          "url": "https://frizh-labs.github.io/FRIZH-Labs/specs.html#dlms24-basic"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.78);
+            --card-solid: #1e293b;
+            --cyan-accent: #22d3ee;
+            --cyan-glow: rgba(34, 211, 238, 0.25);
+            --orange-accent: #ff9800;
+            --orange-glow: rgba(255, 152, 0, 0.25);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark) 100%);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 28px 16px 48px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--cyan-accent);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            background: rgba(34, 211, 238, 0.08);
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            background: rgba(34, 211, 238, 0.18);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo {
+            width: 64px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 8px var(--cyan-glow));
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            letter-spacing: 2px;
+            margin: 0 0 8px 0;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            color: var(--cyan-accent);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            padding: 26px;
+            margin-bottom: 26px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.45);
+        }
+
+        .section-card.std-border {
+            border-color: rgba(255, 152, 0, 0.3);
+        }
+
+        .section-card.basic-border {
+            border-color: rgba(34, 211, 238, 0.3);
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            letter-spacing: 0.8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .title-cyan {
+            color: var(--cyan-accent);
+        }
+
+        .title-orange {
+            color: var(--orange-accent);
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-cyan {
+            background: rgba(34, 211, 238, 0.14);
+            color: var(--cyan-accent);
+            border: 1px solid rgba(34, 211, 238, 0.4);
+        }
+
+        .badge-orange {
+            background: rgba(255, 152, 0, 0.14);
+            color: var(--orange-accent);
+            border: 1px solid rgba(255, 152, 0, 0.4);
+        }
+
+        /* Comparison Table */
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            vertical-align: top;
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.75);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        th.col-basic {
+            color: var(--cyan-accent);
+        }
+
+        th.col-std {
+            color: var(--orange-accent);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Spec Columns */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 16px;
+        }
+
+        .spec-box {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+
+        .spec-box h3 {
+            margin: 0 0 10px 0;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-main);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 6px;
+        }
+
+        .spec-box ul {
+            margin: 0;
+            padding-left: 18px;
+            color: #cbd5e1;
+            font-size: 0.86rem;
+        }
+
+        .spec-box li {
+            margin-bottom: 5px;
+        }
+
+        .warranty-box {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.8);
+            border-left: 4px solid var(--orange-accent);
+            font-size: 0.84rem;
+            color: #cbd5e1;
+        }
+
+        .warranty-box.basic {
+            border-left-color: var(--cyan-accent);
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-cyan {
+            background: var(--cyan-accent);
+            color: #0f172a;
+        }
+
+        .btn-orange {
+            background: var(--orange-accent);
+            color: #0f172a;
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: var(--text-main);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 720px) {
+            .spec-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-nav">
+            <a href="index.html" class="back-link">← Kembali ke Portal Download &amp; Web UI</a>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">FRIZH Labs — Digital Audio Solutions</span>
+        </div>
+
+        <div class="header">
+            <img src="logo.png" class="logo" alt="FRIZH Labs" onerror="this.style.display='none'">
+            <h1><span>FRIZH Labs</span> DLMS24 Specifications</h1>
+            <p class="subtitle">
+                Pelopor DLMS Mini pertama dengan kontrol wireless langsung via Bluetooth (BLE) untuk Android App &amp; Web UI (Windows/iOS), serta DLMS Mini pertama di Indonesia dengan pemrosesan Auto-FIR.
+            </p>
+        </div>
+
+        <!-- RINGKASAN INOVASI & PERBANDINGAN -->
+        <section class="section-card">
+            <h2 class="title-cyan">Perbandingan Varian FRIZH DLMS24</h2>
+            <p style="font-size: 0.88rem; color: #cbd5e1; margin-top: 0;">
+                FRIZH Labs menghadirkan dua varian Digital Loudspeaker Management System (DLMS Mini) 2 Input 4 Output 32-bit / 48kHz yang dirancang untuk kebutuhan sound system miniatur, lapangan, maupun instalasi profesional:
+            </p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fitur / Spesifikasi</th>
+                            <th class="col-basic">FRIZH DLMS24 BASIC (DLMS Mini)</th>
+                            <th class="col-std">FRIZH DLMS24 STD (Balanced)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Konfigurasi I/O</strong></td>
+                            <td>2 Input, 4 Output Unbalanced (Socket Akai Mono)</td>
+                            <td>2 Input, 4 Output Balanced</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Resolusi Audio</strong></td>
+                            <td>32-bit, 48kHz</td>
+                            <td>32-bit, 48kHz</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kontrol Wireless</strong></td>
+                            <td>Aplikasi Android &amp; Web UI</td>
+                            <td>Direct Bluetooth (BLE) App (Android) &amp; Web UI (Windows, iOS)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pemrosesan FIR</strong></td>
+                            <td>IIR (7 Band PEQ + Genre EQ)</td>
+                            <td><strong>IIR + Auto-FIR (256/512-Tap, Auto-EQ, Auto Linear Phase, 4-Way Auto Tune)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Layar &amp; Indikator</strong></td>
+                            <td>Layar ST7789 1.9 inch (170x320 px) + 4 LED Indikator Digital</td>
+                            <td>Real Graphic Visualizer di App/Web + 4 Tombol Mute &amp; Shortcut</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fitur Input Unggulan</strong></td>
+                            <td>Gain, Gate, Delay, 7 Band PEQ, Preset Genre EQ, Compressor/Limiter</td>
+                            <td>AFS (Anti Feedback), BBE Sonic Maximizer, Dynamic EQ (3 Band), 7 Band EQ (FIR V1.9)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fitur Output Unggulan</strong></td>
+                            <td>Matrix/Source, Crossover, 7 Band PEQ, Phase Rotation per 5°, Polarity 0°/180°</td>
+                            <td>Crossover LR/BW 12/24/48dB, All-Pass Filter, 7 Band PEQ, Phase Rotation per 5°, Phase Invert</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Update Firmware</strong></td>
+                            <td>Standar</td>
+                            <td>Dapat diupdate via internet (OTA / Web)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- DETAIL PRODUK 1: DLMS24 STD -->
+        <section id="dlms24-std" class="section-card std-border">
+            <h2 class="title-orange">
+                1. FRIZH Labs — DLMS24 STD (Balanced)
+                <span class="badge badge-orange">IIR &amp; AUTO-FIR SERIES</span>
+            </h2>
+            <p style="font-size: 0.88rem; color: #cbd5e1; margin-top: 0;">
+                <strong>FRIZH Labs DLMS24 STD</strong> adalah pelopor DLMS Mini dengan kontrol langsung Bluetooth (BLE) melalui Android App dan Web Interface (Windows &amp; iOS), sekaligus <strong>DLMS Mini pertama di Indonesia yang mendukung fitur Auto-FIR</strong>.
+            </p>
+
+            <div class="spec-grid">
+                <div class="spec-box">
+                    <h3>Hardware &amp; Sistem Utama</h3>
+                    <ul>
+                        <li>2 Input, 4 Output Balanced</li>
+                        <li>Bit Rate 32-Bit, Sample Rate 48kHz</li>
+                        <li>4 tombol fisik Mute &amp; Shortcut (Output)</li>
+                        <li>Kontrol Bluetooth App (Android)</li>
+                        <li>Kontrol Bluetooth Web Interface (Windows &amp; iOS)</li>
+                        <li>Real Graphic Visualizer &amp; Auto Save</li>
+                        <li>Firmware dapat diupdate via internet</li>
+                    </ul>
+                </div>
+
+                <div class="spec-box">
+                    <h3>Update Firmware FIR V1.9 (App FIR V1.9)</h3>
+                    <ul>
+                        <li>Penambahan Fitur FIR: <strong>Auto FIR, Auto EQ, Auto Linear Phase</strong></li>
+                        <li>Penambahan Fitur <strong>FRIZH FIR — 4 Way Auto Tune (FIR)</strong></li>
+                        <li>Penambahan 7 Band EQ pada Input</li>
+                        <li>Penambahan Tipe Equalizer (High / Low Shelf) di semua EQ</li>
+                        <li>Penambahan Fitur Phase Rotation per 5 derajat</li>
+                    </ul>
+                </div>
+
+                <div class="spec-box">
+                    <h3>Menu Input (Firmware IIR V2.1 / App IIR V2.1.3)</h3>
+                    <ul>
+                        <li>Mute &amp; Gain</li>
+                        <li>Noise Gate</li>
+                        <li>Delay</li>
+                        <li><strong>AFS (Anti Feedback System)</strong></li>
+                        <li><strong>BBE Sonic Maximizer</strong></li>
+                        <li>Compressor / Limiter</li>
+                        <li>Dynamic Equalizer (3 Band)</li>
+                        <li>Copy Setting antar channel</li>
+                    </ul>
+                </div>
+
+                <div class="spec-box">
+                    <h3>Menu Output &amp; Menu Tambahan</h3>
+                    <ul>
+                        <li>Mute, Gain, Compressor / Limiter</li>
+                        <li>Crossover — Linkwitz-Riley (LR) / Butterworth (BW) 12/24/48dB</li>
+                        <li>All Pass Filter (Phase Alignment / Shifter)</li>
+                        <li>7 Band Parametric EQ, Phase Invert &amp; Delay</li>
+                        <li>Preset 5 Simpanan + Import / Export Preset dalam bentuk File</li>
+                        <li>Tone Generator (Pink Noise &amp; Sine Wave)</li>
+                        <li>Screenlock / Autolock &amp; CH Rename</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warranty-box">
+                <strong>Ketentuan Garansi &amp; Kontak Resmi FRIZH Labs:</strong><br>
+                • Garansi 1 Tahun Servis &amp; 6 Bulan Sparepart (di luar Human Error &amp; tidak berlaku jika segel rusak; garansi tidak berlaku untuk Power Supply).<br>
+                • <strong>Wajib video saat Unboxing produk</strong> — tanpa video unboxing, klaim garansi tidak berlaku.<br>
+                • Info produk, review, &amp; konsultasi teknis WhatsApp: <strong>0822-3120-5720</strong> | Portal Web: <strong>frizh-labs.github.io/FRIZH-Labs/</strong>
+            </div>
+
+            <div class="cta-row">
+                <a href="web_std_iir.html" class="btn btn-cyan">Buka Web UI (STD IIR)</a>
+                <a href="web_std_fir.html" class="btn btn-orange">✨ Buka Web UI (STD FIR)</a>
+                <a href="index.html" class="btn btn-outline">Download APK STD</a>
+            </div>
+        </section>
+
+        <!-- DETAIL PRODUK 2: DLMS24 BASIC -->
+        <section id="dlms24-basic" class="section-card basic-border">
+            <h2 class="title-cyan">
+                2. FRIZH DLMS24 BASIC UNBALANCED — DLMS MINI
+                <span class="badge badge-cyan">COMPACT SERIES</span>
+            </h2>
+            <p style="font-size: 0.88rem; color: #cbd5e1; margin-top: 0;">
+                <strong>FRIZH DLMS24 BASIC</strong> dirancang ringkas dengan layar warna IPS 1.9 inch dan konektor Akai Mono, dapat dikontrol langsung melalui Aplikasi Android maupun Web UI.
+            </p>
+
+            <div class="spec-grid">
+                <div class="spec-box">
+                    <h3>Hardware &amp; Tampilan</h3>
+                    <ul>
+                        <li>Audio Processing 32-bit, 48kHz</li>
+                        <li>2 Input, 4 Output Unbalanced</li>
+                        <li>Socket full Akai Mono</li>
+                        <li>Layar ST7789 — 170x320 pixel — 1.9 inch</li>
+                        <li>4 tombol Mute / Shortcut (Output)</li>
+                        <li>4 LED Indikator Digital: Signal / Comp / Clip / Mute (Output)</li>
+                        <li>Power Supply 5V (Sudah Include)</li>
+                    </ul>
+                </div>
+
+                <div class="spec-box">
+                    <h3>Fitur Input Channel</h3>
+                    <ul>
+                        <li>Gain</li>
+                        <li>Gate</li>
+                        <li>Delay</li>
+                        <li>7 Band Parametric EQ (PEQ)</li>
+                        <li>Preset Genre EQ</li>
+                        <li>Compressor / Limiter</li>
+                        <li>Copy In &amp; Rename CH</li>
+                    </ul>
+                </div>
+
+                <div class="spec-box">
+                    <h3>Fitur Output Channel</h3>
+                    <ul>
+                        <li>Matrix / Source Routing</li>
+                        <li>Gain &amp; Delay</li>
+                        <li>Crossover</li>
+                        <li>7 Band Parametric EQ (PEQ)</li>
+                        <li>Compressor / Limiter</li>
+                        <li>Phase Rotation per 5° &amp; Polarity 0° / 180°</li>
+                        <li>Copy Out &amp; Rename CH</li>
+                    </ul>
+                </div>
+
+                <div class="spec-box">
+                    <h3>Fitur Tambahan</h3>
+                    <ul>
+                        <li>Kontrol melalui Aplikasi (Android) &amp; Web UI</li>
+                        <li>Preset 5 Simpanan + Preset siap pakai 2 / 3 / 4 WAY</li>
+                        <li>Import / Export Preset dalam bentuk File</li>
+                        <li>Tone Generator</li>
+                        <li>Screen Lock (Auto Lock)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warranty-box basic">
+                <strong>Kelengkapan &amp; Garansi:</strong><br>
+                • Sudah termasuk Power Supply 5V.<br>
+                • Garansi Service 6 Bulan.
+            </div>
+
+            <div class="cta-row">
+                <a href="web_basic.html" class="btn btn-cyan">Buka Basic Web UI</a>
+                <a href="index.html" class="btn btn-outline">Download APK Basic</a>
+            </div>
+        </section>
+
+        <div class="footer">
+            © 2026 FRIZH Labs — Digital Audio Solutions | <a href="index.html" style="color: var(--cyan-accent); text-decoration: none;">frizh-labs.github.io/FRIZH-Labs/</a>
+        </div>
+    </div>
+</body>
+</html>
